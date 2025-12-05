@@ -25,11 +25,10 @@ function EmployeeList() {
         data = await employeeService.getEmployeesByDepartment(departmentFilter);
       } else {
         data = await employeeService.getAllEmployees();
+        const uniqueDepts = [...new Set(data.map(emp => emp.department))];
+        setDepartments(uniqueDepts);
       }
       setEmployees(data);
-      
-      const uniqueDepts = [...new Set(data.map(emp => emp.department))];
-      setDepartments(uniqueDepts);
     } catch (err) {
       setError(err.message);
     } finally {
