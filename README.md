@@ -1,0 +1,2 @@
+# copilot-workshop
+Sample repo
